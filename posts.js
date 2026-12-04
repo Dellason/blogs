@@ -1,4 +1,5 @@
 /* ===== CONTENT CONFIG: edit here to add categories/articles ===== */
+/* Posts may optionally include an image object for covers: image:{src:"assets/example.jpg",alt:"A description",w:1200,h:750}. The src path is relative to the site root. */
 window.SITE = { name: "The Faith Journal", tagline: "Faith, life and everything in between.", email: "" /* e.g. "you@example.com" */ };
 window.CATEGORIES = ["Faith & Relationships","Walking with God","Biblical Reflections","Personal Growth","Lessons from Life"];
 window.POSTS = [
