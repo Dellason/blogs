@@ -6,3 +6,11 @@ window.POSTS = [
     category:"Faith & Relationships", date:"2026-12-04", minutes:4,
     excerpt:"Sometimes, loving someone deeply can make us lose sight of the place God should occupy in our lives. What does it really mean to put God first while still loving others wholeheartedly?" }
 ];
+/* Category colours (coral, marigold, cobalt, lavender, teal) and blurbs for the homepage tiles */
+window.CATMETA = {
+  "Faith & Relationships":{c:"coral",d:"Love, forgiveness, boundaries and putting God first."},
+  "Walking with God":{c:"cobalt",d:"Prayer, obedience, discipleship and trusting Him."},
+  "Biblical Reflections":{c:"marigold",d:"Exploring Scripture and living it out day to day."},
+  "Personal Growth":{c:"teal",d:"Self-awareness, character and lessons from hard seasons."},
+  "Lessons from Life":{c:"lavender",d:"Everyday experiences, seen through faith."}
+};
