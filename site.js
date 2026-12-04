@@ -36,10 +36,11 @@
     if(n)n.innerHTML=(P[i+1]?'<a href="'+link(P[i+1])+'"><small>← Previous</small><br>'+P[i+1].title+'</a>':'<span></span>')+(P[i-1]?'<a class="r" href="'+link(P[i-1])+'"><small>Next →</small><br>'+P[i-1].title+'</a>':'');
     var current=P[i],same=current?P.filter(function(p){return p.slug!==cur&&p.category===current.category}):[],other=P.filter(function(p){return p.slug!==cur&&(!current||p.category!==current.category)}),r=same.concat(other).slice(0,2);if(rel&&current){rel.innerHTML='<h2>Continue the journey</h2>'+(r.length?'<div class="grid">'+r.map(card).join("")+'</div>':'<div class="continue-links"><a href="'+B+'reflections.html">Browse all reflections →</a><a href="'+cat(current.category)+'">Explore '+current.category+' →</a></div><p class="continue-note">New reflections are on the way.</p>')}
     var article=document.querySelector(".article");if(article&&!article.querySelector(".back-top"))article.insertAdjacentHTML("beforeend",'<p class="back-top"><a href="#main">Back to top ↑</a></p>');
-    var pr=document.createElement("div");pr.id="progress";document.body.appendChild(pr);addEventListener("scroll",function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true})}
+    var pr=document.createElement("div");pr.id="progress";pr.setAttribute("aria-hidden","true");document.body.appendChild(pr);addEventListener("scroll",function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true})}
   ["latest","cats","featured"].forEach(function(id){var e=$(id);if(e&&!e.innerHTML.trim()){(e.closest("section")||e).remove()}});
   if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.remove("reveal","in");t.style.transitionDelay=""},1000)}})},{rootMargin:"0px 0px -8% 0px"});
     document.querySelectorAll("#featured,.intro-s .two,section h2.t,.card,.cats li,.prose,.article>*,#pager a,.closing").forEach(function(el,i){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add("reveal");el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)})}
+  document.querySelectorAll('svg[aria-hidden="true"]').forEach(function(svg){svg.setAttribute("focusable","false")});
   if(S.email)document.querySelectorAll("[data-mail]").forEach(function(a){a.href="mailto:"+S.email;a.textContent=S.email});
 })();
